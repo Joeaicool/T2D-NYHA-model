@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NYHA class III or IV in type 2 diabetes</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#123749;--green:#006e70;--blue:#405a91;--line:#c8dbdf;--muted:#466474}
+body{margin:0;background:white;color:var(--ink);font:16px/1.35 Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{margin:auto;max-width:1000px;padding:8px}
+header,.row,.label,.tools{display:flex;justify-content:space-between;align-items:center;gap:10px}
+header{border-bottom:2px solid var(--ink);padding-bottom:15px;gap:14px}
+h1{font-size:clamp(21px,2.9vw,31px);letter-spacing:-.7px;line-height:1.14;margin:3px 0}
+small{font-size:14px;font-weight:600;color:var(--muted)}
+.eyebrow{letter-spacing:1.6px;text-transform:uppercase;color:var(--green);font-size:13px;font-weight:700}
+.intro{flex:1}
+.badge{padding:6px 10px;border:1px solid #bdd3d6;color:var(--green);font-weight:700;border-radius:6px;font-size:14px}
+.grid{display:grid;grid-template-columns:44fr 56fr;gap:32px;margin:20px 0 14px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:13px 17px}
+h2{font-size:20px;margin:0;font-weight:bold;letter-spacing:-.3px}
+.row{margin-bottom:14px;min-height:32px}
+label{font-weight:600;display:block}
+.units{font-weight:400;font-size:14px;color:var(--muted)}
+.wide{grid-column:1/-1}
+input,select,button{font:inherit;color:var(--ink);background:#fff}
+input,select{display:block;width:100%;min-width:0;margin:5px 0 0;border-radius:6px;border:1px solid #94b0b8;height:39px;padding:5px 10px;font-weight:500;font-size:18px}
+input:focus,select:focus,button:focus-visible{outline:3px solid #38a5a796;outline-offset:1px}
+input[aria-invalid=true]{border-color:#ac4715;background:#fffbf2}
+button{font-size:14px;cursor:pointer;border-radius:5px;border:1px solid #a4bdc3;padding:5px 9px;font-weight:600}
+button:hover{background:#e9f6f5}
+.results{background:#f1f7f7;border-radius:9px;padding:14px 22px 17px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.results .row{margin:0}
+.score{--accent:var(--green)}
+.other{--accent:var(--blue)}
+.label{font-size:17px;font-weight:700;align-items:baseline}
+output{font-size:30px;font-weight:700;color:var(--accent);letter-spacing:-.7px}
+.track{position:relative;background:#d8e6e8;height:11px;margin:6px 0 8px;border-radius:3px}
+.bar{width:0;height:100%;background:var(--accent);border-radius:3px}
+.tick{position:absolute;top:-4px;height:19px;display:block;border-left:2px solid #142e3f;box-shadow:-1px 0 0 white}
+.rule{font-size:14px;color:var(--muted)}
+.status{font-weight:600;color:var(--accent)}
+#mode{font-size:13px;color:#5a532b;background:#fff4d5;padding:4px 8px;border-radius:5px}
+#notice{margin:0 0 15px;font-size:15px;color:var(--muted);border-bottom:1px solid var(--line);padding:3px 0 13px}
+#notice.error{color:#9c370d;font-weight:bold}
+details{border-bottom:1px solid var(--line);font-size:15px;padding:0 0 11px;margin:12px 0;color:#355467}
+summary{font-size:16px;font-weight:600;cursor:pointer;color:var(--ink)}
+p{margin:8px 0 0}
+a{color:var(--green)}
+.foot{color:var(--muted);font-size:14px;margin-bottom:12px}
+@media(max-width:780px){.grid{gap:18px}.results{padding:14px}.fields{gap:12px}.badge{font-size:12px}.units{font-size:13px}h2{font-size:18px}.label{font-size:16px}}
+@media(max-width:685px){.grid{grid-template-columns:1fr}.badge,svg{display:none}.results{gap:15px}h1{font-size:24px}.fields{gap:12px}.row{margin-bottom:9px}.tools{gap:5px}button{font-size:13px}.results .row{flex-wrap:wrap}label{font-size:15px}output{font-size:26px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<svg width="50" height="48" viewBox="0 0 50 48" fill="none" aria-hidden="true">
+ <path d="M25 43C14 35 3 25 3 14A11 11 0 0 1 25 12A11 11 0 0 1 47 14C47 25 36 35 25 43Z" stroke="#006e70" stroke-width="2.8"/>
+ <path d="M1 23H15L20 16 26 30 32 20 36 23H49" stroke="#006e70" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+</svg>
+<div class="intro"><div class="eyebrow">Type 2 diabetes &nbsp; / &nbsp; Functional assessment</div>
+<h1>Estimated probability of NYHA class III or IV</h1></div>
+<div class="badge">Research only</div></header>
+<div class="grid">
+<section aria-label="Model inputs">
+<div class="row"><h2>Study inputs</h2><div class="tools"><button id="reset" type="button">Load example</button><button id="clear" type="button">Clear</button></div></div>
+<div class="fields">
+<label>Age <span class="units">years</span><input id="age" type="number" inputmode="numeric" min="18" max="120" required></label>
+<label>Sex<select id="sex" required><option value="">Select</option><option value="0">Female</option><option value="1">Male</option></select></label>
+<label>Albumin <span class="units">g/L</span><input id="albumin" type="number" inputmode="decimal" step="any" min="0" max="100" required></label>
+<label>Urea <span class="units">mmol/L</span><input id="urea" type="number" inputmode="decimal" step="any" min="0" max="200" required></label>
+<label class="wide">NT-proBNP <span class="units">pg/mL</span><input id="nt" type="number" inputmode="decimal" step="any" min="0" max="1000000" required></label>
+</div></section>
+<section class="results" aria-live="polite">
+<div class="row"><h2>Model comparison</h2><b id="mode">Synthetic example</b></div>
+<div class="score"><div class="label">Five-variable model <output id="p0"></output></div>
+<div class="track"><div class="bar"></div><i class="tick"></i></div>
+<div class="row rule"><span class="status"></span><span>Study cutoff 58.8%</span></div></div>
+<div class="score other"><div class="label">NT-proBNP alone <output id="p1"></output></div>
+<div class="track"><div class="bar"></div><i class="tick"></i></div>
+<div class="row rule"><span class="status"></span><span>Study cutoff 68.3%</span></div></div>
+</section></div>
+<p id="notice" role="status"></p>
+<details><summary>Interpretation and limitations</summary>
+<p>The outcome was a concurrent clinical assessment of New York Heart Association (NYHA) class III or IV versus I or II in adults with type 2 diabetes who had an assigned class. Models were developed at one hospital using 554 patients and evaluated in a previously explored internal sample of 253 patients. No external validation has been performed.</p>
+<p>The bars show model probabilities. Vertical lines mark separate development cutoffs, with comparisons made before rounding. The two estimates describe the same outcome. Their difference does not measure clinical benefit. These research scores cannot establish a heart failure diagnosis, assign functional class or predict future events. Do not use for triage or treatment decisions.</p>
+</details>
+<details><summary>Inputs, equations and privacy</summary>
+<p>Enter hypothetical values only. Use urea in mmol/L and NT-proBNP in pg/mL. The original study used first-day electrochemiluminescence measurements. The input limits are software checks and do not define validated ranges. The sex variable follows the coding in the source records.</p>
+<p>For each equation, probability = 1 / (1 + exp(−L)). Let z = ln(1 + NT-proBNP). The five-variable model uses L = −2.343803385 + 0.024131264 × age − 0.043196662 × male − 0.054534513 × albumin + 0.051990676 × urea + 0.331914629 × z. The marker model uses L = −3.931559014 + 0.615428387 × z. The software uses full precision. Calibration is included.</p>
+<p>The calculator evaluates the equations in this browser. It contains no participant records and does not submit the values to a scoring service. Hosting services may process standard connection information.</p></details>
+<div class="foot">Research demonstration · <a href="https://github.com/Joeaicool/T2D-NYHA-model" rel="noopener noreferrer" target="_blank">Source code</a></div>
+</main>
+<script src="model.js"></script>
+<script>
+const byId=id=>document.getElementById(id);
+const fields=['age','sex','albumin','urea','nt'].map(byId);
+const demo=[70,0,32,12,1500], note=byId('notice');
+function update(){
+ const val=fields.map(f=>f.value===''?NaN:Number(f.value));
+ const missing=fields.some(f=>f.value==='');
+ byId('mode').textContent=val.every((x,i)=>x===demo[i])?'Synthetic example':'Custom inputs';
+ fields.forEach((f,i)=>f.setAttribute('aria-invalid',String(f.value!=='' && (!f.validity.valid || (i>1 && val[i]<=0)))));
+ let rows;
+ try {
+   rows=score(...val);
+   note.className='';
+   note.textContent='Research only. Use hypothetical values. These scores do not diagnose heart failure or predict future events.';
+ } catch {
+   note.className='error';
+   note.textContent=missing?'Complete all five fields with hypothetical values.':'Check units and valid entries. Use a whole age of 18–120 and positive laboratory values within the input limits.';
+ }
+ document.querySelectorAll('.score').forEach((el,i)=>{
+   const [value,cut]=rows?rows[i]:[0,0];
+   el.querySelector('output').textContent=rows?(100*value).toFixed(1)+'%':'—';
+   el.querySelector('.bar').style.width=100*value+'%';
+   el.querySelector('.tick').style.left=100*cut+'%';
+   el.querySelector('.tick').hidden=!rows;
+   el.querySelector('.tick').style.display=rows?'block':'none';
+   el.querySelector('.status').textContent=rows?(value>=cut?'At or above cutoff':'Below cutoff'):'Awaiting inputs';
+ });
+}
+function load(values){fields.forEach((f,i)=>{f.value=values[i]});update()}
+byId('reset').onclick=()=>load(demo);
+byId('clear').onclick=()=>load(['','','','','']);
+fields.forEach(f=>f.addEventListener('input',update));
+load(demo);
+</script>
+</body></html>
